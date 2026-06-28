@@ -1,0 +1,41 @@
+home_to_kitchen:
+  description: Home to Kitchen
+
+  motions:
+    - action: forward
+      speed: 0.20
+      duration: 4.0
+
+    - action: left
+      speed: 0.50
+      duration: 1.5
+
+    - action: forward
+      speed: 0.20
+      duration: 2.0
+
+
+kitchen_to_table1:
+  description: Kitchen to Table 1
+
+  motions:
+    - action: right
+      speed: 0.50
+      duration: 1.4
+
+    - action: forward
+      speed: 0.20
+      duration: 3.0
+
+
+table1_to_home:
+  description: Table 1 to Home
+
+  motions:
+    - action: right
+      speed: 0.50
+      duration: 2.0
+
+    - action: forward
+      speed: 0.20
+      duration: 4.5

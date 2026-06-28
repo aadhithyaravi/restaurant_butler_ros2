@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+
+<robot
+    name="restaurant_bot"
+    xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- ===================================================== -->
+    <!-- Robot Body                                             -->
+    <!-- ===================================================== -->
+
+    <xacro:include
+        filename="$(find restaurant_butler)/urdf/robot_core.xacro"/>
+
+    <!-- ===================================================== -->
+    <!-- Wheels                                                 -->
+    <!-- ===================================================== -->
+
+    <xacro:include
+        filename="$(find restaurant_butler)/urdf/wheels.xacro"/>
+
+    <!-- ===================================================== -->
+    <!-- Sensors                                                -->
+    <!-- ===================================================== -->
+
+    <xacro:include
+        filename="$(find restaurant_butler)/urdf/sensors.xacro"/>
+
+    <!-- ===================================================== -->
+    <!-- ROS2 Control                                           -->
+    <!-- ===================================================== -->
+
+    <xacro:include
+        filename="$(find restaurant_butler)/urdf/ros2_control.xacro"/>
+
+    <!-- ===================================================== -->
+    <!-- Gazebo Plugins                                         -->
+    <!-- ===================================================== -->
+
+    <xacro:include
+        filename="$(find restaurant_butler)/urdf/gazebo.xacro"/>
+
+</robot>

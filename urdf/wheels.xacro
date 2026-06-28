@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ====================================================== -->
+  <!-- Left Wheel                                              -->
+  <!-- ====================================================== -->
+
+  <link name="left_wheel_link">
+
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.03"/>
+      </geometry>
+
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1"/>
+      </material>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.03"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+
+      <mass value="0.50"/>
+
+      <origin xyz="0 0 0"/>
+
+      <inertia
+          ixx="0.00053"
+          ixy="0"
+          ixz="0"
+          iyy="0.00090"
+          iyz="0"
+          izz="0.00053"/>
+
+    </inertial>
+
+  </link>
+
+  <joint name="left_wheel_joint"
+         type="continuous">
+
+      <parent link="base_link"/>
+      <child link="left_wheel_link"/>
+
+      <!-- Wheel centre exactly at wheel radius -->
+
+      <origin xyz="0 -0.165 0.06"
+              rpy="0 0 0"/>
+
+      <!-- Differential drive wheel axis -->
+
+      <axis xyz="0 1 0"/>
+
+      <dynamics
+          damping="0.2"
+          friction="0.0"/>
+
+  </joint>
+
+  <!-- ====================================================== -->
+  <!-- Right Wheel                                             -->
+  <!-- ====================================================== -->
+
+  <link name="right_wheel_link">
+
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.03"/>
+      </geometry>
+
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.03"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+
+      <mass value="0.50"/>
+
+      <origin xyz="0 0 0"/>
+
+      <inertia
+          ixx="0.00053"
+          ixy="0"
+          ixz="0"
+          iyy="0.00090"
+          iyz="0"
+          izz="0.00053"/>
+
+    </inertial>
+
+  </link>
+
+  <joint name="right_wheel_joint"
+         type="continuous">
+
+      <parent link="base_link"/>
+      <child link="right_wheel_link"/>
+
+      <origin xyz="0 0.165 0.06"
+              rpy="0 0 0"/>
+
+      <axis xyz="0 1 0"/>
+
+      <dynamics
+          damping="0.1"
+          friction="0.0"/>
+
+  </joint>
+
+  <!-- ====================================================== -->
+  <!-- Rear Caster                                              -->
+  <!-- ====================================================== -->
+
+  <link name="caster_wheel_link">
+
+    <visual>
+
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+
+    </visual>
+
+    <collision>
+
+      <geometry>
+        <sphere radius="0.03"/>
+      </geometry>
+
+    </collision>
+
+    <inertial>
+
+      <mass value="0.20"/>
+
+      <origin xyz="0 0 0"/>
+
+      <inertia
+          ixx="0.000072"
+          ixy="0"
+          ixz="0"
+          iyy="0.000072"
+          iyz="0"
+          izz="0.000072"/>
+
+    </inertial>
+
+  </link>
+
+  <joint name="caster_wheel_joint"
+         type="fixed">
+
+      <parent link="base_link"/>
+
+      <child link="caster_wheel_link"/>
+
+      <origin xyz="-0.15 0 0.03"
+              rpy="0 0 0"/>
+
+  </joint>
+
+</robot>

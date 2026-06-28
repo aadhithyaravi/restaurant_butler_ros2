@@ -1,0 +1,63 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+
+joint_state_broadcaster:
+  ros__parameters:
+    joints:
+      - left_wheel_joint
+      - right_wheel_joint
+
+
+diff_drive_controller:
+  ros__parameters:
+
+    # ---------------- Wheels ----------------
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+
+    wheel_separation: 0.33
+    wheel_radius: 0.06
+
+    wheel_separation_multiplier: 1.0
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
+
+    # ---------------- Command Interface ----------------
+    cmd_vel_timeout: 0.5
+
+    # IMPORTANT: we use TwistStamped from motion_executor
+    use_stamped_vel: true
+
+    # ---------------- Control Mode ----------------
+    open_loop: true
+    position_feedback: false
+
+    # ---------------- Odometry / TF ----------------
+    # Disabled because SLAM/Nav2 is NOT used in this architecture
+    enable_odom_tf: false
+    publish_tf: false
+
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+
+    publish_rate: 50.0
+    velocity_rolling_window_size: 10
+
+    # ---------------- Velocity Limits ----------------
+    linear.x.max_velocity: 0.8
+    linear.x.min_velocity: -0.8
+    linear.x.max_acceleration: 1.0
+    linear.x.max_deceleration: -1.0
+
+    angular.z.max_velocity: 1.5
+    angular.z.min_velocity: -1.5
+    angular.z.max_acceleration: 2.0
+    angular.z.max_deceleration: -2.0
